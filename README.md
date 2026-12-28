@@ -56,14 +56,14 @@ curl -X POST "http://localhost:8000/predict/" \
 ```json
 {
   "text": "Ты полный идиот, заткнись!",
-  "toxicity": 0.9992,
+  "toxicity": 0.9996,
   "is_toxic": true,
   "labels": {
-    "non-toxic": 0.0003,
-    "insult": 0.9991,
-    "obscenity": 0.0154,
-    "threat": 0.0121,
-    "dangerous": 0.0243
+    "non-toxic": 0.0028,
+    "insult": 0.9959,
+    "obscenity": 0.0013,
+    "threat": 0.003,
+    "dangerous": 0.8426
   }
 }
 ```
