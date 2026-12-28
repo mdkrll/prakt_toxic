@@ -116,12 +116,14 @@ docker run -p 8501:8501 prakt-toxic-web
 
 ## CI/CD (GitHub Actions)
 
-Workflow `.github/workflows/ci.yml` запускается при `push` в `main` и при `pull_request`:
+Workflow `.github/workflows/ci.yml` запускается при **каждом `push`** в репозиторий
+и при `pull_request`; сборка образов и деплой выполняются только для ветки `main`:
 
 1. **`test`** — установка зависимостей (Python 3.11, CPU-сборка PyTorch), линтер
    `flake8`, тесты `pytest` (модель Hugging Face кэшируется между запусками).
-2. **`build-and-push`** (`needs: test`) — сборка Docker-образов API и Web и
-   публикация в GHCR. Выполняется только при успешных тестах.
+   Запускается на каждый `push` в любую ветку и на `pull_request`.
+2. **`build-and-push`** (`needs: test`, только `main`) — сборка Docker-образов API и Web и
+   публикация в GHCR. Выполняется только при успешных тестах в ветке `main`.
 3. **`deploy`** (`needs: build-and-push`, только для `main`) — автоматическое
    развёртывание в облаке через Deploy Hooks сервиса
    [Render.com](https://render.com):
